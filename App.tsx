@@ -637,38 +637,52 @@ const FloatingNav = ({ visible, activeSection }: { visible: boolean, activeSecti
   const lightSections = ['probleme', 'services', 'workflow', 'faq'];
   const isLightMode = lightSections.includes(activeSection);
 
-  // Dynamic Styles for the Pill Container
+  // Enhanced Dynamic Styles for the Pill Container with improved contrast
   const pillClasses = isLightMode
-    ? "bg-slate-950/5 backdrop-blur-3xl border-slate-900/10 shadow-[0_20px_60px_rgba(0,0,0,0.15)]" // Light section mode
-    : "bg-white/5 backdrop-blur-2xl border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)]"; // Dark section mode
+    ? "bg-white/85 backdrop-blur-3xl border border-slate-900/15 shadow-[0_8px_32px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.08)]" // Light section mode - increased tint, subtle border, stronger shadow
+    : "bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)]"; // Dark section mode
 
-  const textClasses = isLightMode ? "text-slate-900/60" : "text-white/40";
+  // Enhanced text classes with better contrast and subtle shadows for readability
+  const textClasses = isLightMode 
+    ? "text-slate-700 font-bold" // Higher contrast on light backgrounds
+    : "text-white/40";
   const activeTextClasses = "text-blue-600 font-black";
-  const separatorClasses = isLightMode ? "border-slate-900/10" : "border-white/10";
+  const separatorClasses = isLightMode ? "border-slate-900/15" : "border-white/10";
+  
+  // Icon/text shadow for better readability on light backgrounds
+  const iconShadowStyle = isLightMode 
+    ? { filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.1))' }
+    : {};
 
   return (
     <div 
-      className={`fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-4 py-3 flex items-center gap-3 md:gap-6 z-[100] transition-all duration-700 border ${pillClasses} ${visible ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-10 pointer-events-none'}`}
+      className={`fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-4 py-3 flex items-center gap-3 md:gap-6 z-[100] transition-all duration-700 ${pillClasses} ${visible ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-10 pointer-events-none'}`}
       style={{ minWidth: '320px', maxWidth: '90vw' }}
     >
       <button 
         onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}
-        className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${activeSection === 'hero' ? activeTextClasses : `${textClasses} hover:text-blue-600`}`}
+        className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${activeSection === 'hero' ? activeTextClasses : `${textClasses} hover:text-blue-600`}`}
+        style={iconShadowStyle}
       >
         <Home size={20} />
       </button>
       
-      <div className={`flex-1 flex items-center justify-around gap-2 px-2 border-l ${separatorClasses}`}>
+      <div className={`flex-1 flex items-center justify-around gap-2 px-2 border-l ${separatorClasses} transition-colors duration-700`}>
         {navItems.map((item) => (
           <button 
             key={item.id}
             onClick={(e) => scrollToSection(e, item.id)} 
-            className={`text-[10px] md:text-xs uppercase tracking-widest transition-all duration-300 ${activeSection === item.id ? activeTextClasses : `${textClasses} font-bold hover:text-blue-600`}`}
+            className={`text-[10px] md:text-xs uppercase tracking-widest transition-all duration-300 ${activeSection === item.id ? activeTextClasses : `${textClasses} hover:text-blue-600`}`}
+            style={isLightMode && activeSection !== item.id ? { textShadow: '0 1px 2px rgba(255,255,255,0.8)' } : {}}
           >
             {item.label}
           </button>
         ))}
-        <button {...calProps} className={`font-extrabold text-[10px] md:text-xs uppercase tracking-widest transition-colors ${isLightMode ? 'text-slate-900 hover:text-blue-600' : 'text-white/80 hover:text-blue-400'}`}>
+        <button 
+          {...calProps} 
+          className={`font-extrabold text-[10px] md:text-xs uppercase tracking-widest transition-all duration-300 ${isLightMode ? 'text-slate-700 hover:text-blue-600' : 'text-white/80 hover:text-blue-400'}`}
+          style={isLightMode ? { textShadow: '0 1px 2px rgba(255,255,255,0.8)' } : {}}
+        >
           Audit
         </button>
       </div>
