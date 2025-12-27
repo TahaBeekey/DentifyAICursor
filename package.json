@@ -1,0 +1,48 @@
+{
+  "name": "dentifyai-cursor",
+  "version": "1.0.0",
+  "description": "Landing page de haute conversion pour DentifyAI - Automatisation pour cabinets dentaires au Maroc",
+  "type": "module",
+  "private": true,
+  "author": "Taha Beekey",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TahaBeekey/DentifyAICursor.git"
+  },
+  "homepage": "https://github.com/TahaBeekey/DentifyAICursor#readme",
+  "keywords": [
+    "dentifyai",
+    "dentiste",
+    "automation",
+    "whatsapp",
+    "ai",
+    "morocco",
+    "maroc",
+    "landing-page",
+    "react",
+    "typescript",
+    "vite"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "echo 'No linter configured'"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "lucide-react": "^0.562.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
